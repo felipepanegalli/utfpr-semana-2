@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serviços AWS — Guia rápido</title>
+  <meta name="description" content="Apresentação dos principais serviços da Amazon Web Services: computação, armazenamento, banco de dados, redes, integração, monitoramento e segurança.">
+  <meta name="theme-color" content="#232f3e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23232f3e'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23ff9900' text-anchor='middle'%3Eaws%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Evita "flash" de tema errado e habilita as animações só quando há JS. */
+    try {
+      var storedTheme = localStorage.getItem('aws-demo-theme');
+      document.documentElement.dataset.theme =
+        storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header" id="topo">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Página inicial">
+        <span class="brand-mark" aria-hidden="true">aws</span>
+        <span class="brand-text">Serviços <strong>AWS</strong></span>
+      </a>
+
+      <nav class="nav" id="menu" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#sobre">Sobre</a>
+        <a href="error.html">Página de erro</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Site estático · Amazon Web Services</p>
+        <h1>Os principais serviços da <span class="grad">AWS</span>, explicados de forma simples.</h1>
+        <p class="lead">
+          Computação, armazenamento, banco de dados, redes e muito mais: uma visão rápida
+          dos blocos que sustentam aplicações modernas na nuvem.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#servicos">Explorar serviços</a>
+          <a class="btn btn-ghost" href="#sobre">Como este site foi feito</a>
+        </div>
+        <ul class="stats">
+          <li><strong>12</strong><span>serviços</span></li>
+          <li><strong>7</strong><span>categorias</span></li>
+          <li><strong>100%</strong><span>estático</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="section" id="servicos">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Catálogo</p>
+            <h2>Serviços em destaque</h2>
+            <p class="section-sub">Filtre por categoria ou busque pelo nome, sigla ou tema.</p>
+          </div>
+          <div class="search">
+            <label class="sr-only" for="service-search">Buscar serviço</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="service-search" type="search" placeholder="Buscar por nome, sigla ou tema..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="chips" id="categorias" role="group" aria-label="Filtrar por categoria">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button class="chip" type="button" data-filter="computacao" aria-pressed="false">Computação</button>
+          <button class="chip" type="button" data-filter="armazenamento" aria-pressed="false">Armazenamento</button>
+          <button class="chip" type="button" data-filter="banco-de-dados" aria-pressed="false">Banco de dados</button>
+          <button class="chip" type="button" data-filter="rede" aria-pressed="false">Redes</button>
+          <button class="chip" type="button" data-filter="integracao" aria-pressed="false">Integração</button>
+          <button class="chip" type="button" data-filter="monitoramento" aria-pressed="false">Monitoramento</button>
+          <button class="chip" type="button" data-filter="seguranca" aria-pressed="false">Segurança</button>
+        </div>
+
+        <p class="results" id="results" aria-live="polite">12 serviços</p>
+
+        <div class="grid services" id="service-grid">
+          <article class="card service-card reveal" data-category="computacao" data-keywords="ec2 máquinas virtuais servidores computação elástica iaas auto scaling">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                  <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+                  <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"></path>
+                </svg>
+              </span>
+              <span class="tag">Computação</span>
+            </div>
+            <h3>Amazon EC2</h3>
+            <p>Máquinas virtuais na nuvem com controle total de sistema operacional, rede e armazenamento. A base para hospedar APIs e aplicações.</p>
+            <ul class="meta"><li>IaaS</li><li>Auto Scaling</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/ec2/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal" data-category="computacao" data-keywords="lambda serverless funções sem servidor eventos">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 3 5 14h6l-1 7 9-12h-6l0-6z"></path>
+                </svg>
+              </span>
+              <span class="tag">Computação</span>
+            </div>
+            <h3>AWS Lambda</h3>
+            <p>Execute funções sob demanda sem gerenciar servidores. Ideal para APIs, processamento de arquivos e automações acionadas por eventos.</p>
+            <ul class="meta"><li>Serverless</li><li>Pague pelo uso</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/lambda/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal" data-category="armazenamento" data-keywords="s3 storage objetos buckets site estático armazenamento">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="6" rx="7" ry="3"></ellipse>
+                  <path d="M5 6v12c0 1.66 3.13 3 7 3s7-1.34 7-3V6"></path>
+                  <path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"></path>
+                </svg>
+              </span>
+              <span class="tag">Armazenamento</span>
+            </div>
+            <h3>Amazon S3</h3>
+            <p>Armazenamento de objetos praticamente ilimitado e durável. Guarda arquivos, backups e até sites estáticos — como este aqui.</p>
+            <ul class="meta"><li>Objetos</li><li>Site estático</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/s3/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal" data-category="armazenamento" data-keywords="ebs disco bloco volumes snapshots backup armazenamento">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="6" width="18" height="12" rx="3"></rect>
+                  <path d="M7 10h10M7 14h6"></path>
+                </svg>
+              </span>
+              <span class="tag">Armazenamento</span>
+            </div>
+            <h3>Amazon EBS</h3>
+            <p>Volumes de disco persistentes para instâncias EC2, com snapshots para backup e replicação entre regiões.</p>
+            <ul class="meta"><li>Bloco</li><li>Snapshots</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/ebs/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal" data-category="banco-de-dados" data-keywords="rds sql mysql postgresql banco relacional gerenciado">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="7" ry="3"></ellipse>
+                  <path d="M5 5v6c0 1.66 3.13 3 7 3s7-1.34 7-3V5"></path>
+                  <path d="M5 11v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path>
+                </svg>
+              </span>
+              <span class="tag">Banco de dados</span>
+            </div>
+            <h3>Amazon RDS</h3>
+            <p>Bancos relacionais gerenciados (MySQL, PostgreSQL, SQL Server e outros) com backups automáticos e alta disponibilidade.</p>
+            <ul class="meta"><li>SQL</li><li>Gerenciado</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/rds/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal" data-category="banco-de-dados" data-keywords="dynamodb nosql chave valor banco serverless">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="2"></circle>
+                  <circle cx="18" cy="6" r="2"></circle>
+                  <circle cx="6" cy="18" r="2"></circle>
+                  <circle cx="18" cy="18" r="2"></circle>
+                  <path d="M8 6h8M8 18h8M6 8v8M18 8v8"></path>
+                </svg>
+              </span>
+              <span class="tag">Banco de dados</span>
+            </div>
+            <h3>Amazon DynamoDB</h3>
+            <p>Banco NoSQL totalmente gerenciado, com respostas em milissegundos em qualquer escala. Perfeito para aplicações de alto tráfego.</p>
+            <ul class="meta"><li>NoSQL</li><li>Serverless</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/dynamodb/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal" data-category="rede" data-keywords="cloudfront cdn conteúdo cache distribuição https borda">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3 12h18"></path>
+                  <path d="M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9z"></path>
+                </svg>
+              </span>
+              <span class="tag">Redes</span>
+            </div>
+            <h3>Amazon CloudFront</h3>
+            <p>Rede de distribuição de conteúdo (CDN) que entrega arquivos com baixa latência a partir de pontos de presença no mundo todo.</p>
+            <ul class="meta"><li>CDN</li><li>HTTPS</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/cloudfront/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal" data-category="rede" data-keywords="route 53 dns domínio roteamento resolução nomes">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v18"></path>
+                  <path d="M5 6h11l3 3-3 3H5z"></path>
+                  <path d="M19 18H8l-3-3 3-3h11"></path>
+                </svg>
+              </span>
+              <span class="tag">Redes</span>
+            </div>
+            <h3>Amazon Route 53</h3>
+            <p>Serviço de DNS escalável e altamente disponível para registrar domínios e rotear usuários até a sua aplicação.</p>
+            <ul class="meta"><li>DNS</li><li>Domínios</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/route53/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal" data-category="integracao" data-keywords="sqs fila mensagens desacoplamento assíncrono">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="5" width="16" height="4" rx="1.5"></rect>
+                  <rect x="4" y="10" width="16" height="4" rx="1.5"></rect>
+                  <rect x="4" y="15" width="16" height="4" rx="1.5"></rect>
+                </svg>
+              </span>
+              <span class="tag">Integração</span>
+            </div>
+            <h3>Amazon SQS</h3>
+            <p>Filas de mensagens totalmente gerenciadas para desacoplar componentes e absorver picos de tráfego com segurança.</p>
+            <ul class="meta"><li>Filas</li><li>Assíncrono</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/sqs/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal" data-category="integracao" data-keywords="sns notificação pub sub alerta sms email tópicos">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"></path>
+                  <path d="M10 20a2 2 0 0 0 4 0"></path>
+                </svg>
+              </span>
+              <span class="tag">Integração</span>
+            </div>
+            <h3>Amazon SNS</h3>
+            <p>Notificações por publicação/assinatura para e-mail, SMS, push e filas. Ótimo para alertas e distribuição de eventos.</p>
+            <ul class="meta"><li>Pub/Sub</li><li>Alertas</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/sns/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal" data-category="monitoramento" data-keywords="cloudwatch métricas logs alarmes observabilidade dashboards">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12h4l3 7 4-14 3 7h4"></path>
+                </svg>
+              </span>
+              <span class="tag">Monitoramento</span>
+            </div>
+            <h3>Amazon CloudWatch</h3>
+            <p>Métricas, logs e alarmes em um só lugar para acompanhar a saúde das aplicações e reagir antes que algo quebre.</p>
+            <ul class="meta"><li>Logs</li><li>Alarmes</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/cloudwatch/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal" data-category="seguranca" data-keywords="iam identidade permissões segurança acesso usuários papéis mfa">
+            <div class="card-top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+              <span class="tag">Segurança</span>
+            </div>
+            <h3>AWS IAM</h3>
+            <p>Gerencie usuários, papéis e permissões com o princípio do menor privilégio. A porta de entrada para a segurança na AWS.</p>
+            <ul class="meta"><li>Permissões</li><li>MFA</li></ul>
+            <a class="card-link" href="https://aws.amazon.com/iam/" target="_blank" rel="noopener noreferrer">
+              Documentação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
+            </a>
+          </article>
+        </div>
+
+        <p class="empty" id="empty" hidden>
+          Nenhum serviço encontrado para essa busca.
+          <button class="link-btn" id="clear-filters" type="button">Limpar filtros</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- VANTAGENS -->
+    <section class="section section-alt" id="vantagens">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Por que AWS</p>
+            <h2>Por que tantas empresas usam a nuvem</h2>
+            <p class="section-sub">Flexibilidade, custo sob demanda e alcance global em uma mesma plataforma.</p>
+          </div>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <span class="icon icon-sm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17l5-6 4 3 5-7 4 5"></path>
+                <path d="M3 21h18"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>Escala sob demanda</h3>
+              <p>De um protótipo a milhões de usuários sem trocar de infraestrutura.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <span class="icon icon-sm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v10M15 10a3 3 0 0 0-6 0c0 4 6 2 6 4a3 3 0 0 1-6 0"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>Pague pelo uso</h3>
+              <p>Sem investimento inicial: você paga apenas pelos recursos consumidos.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <span class="icon icon-sm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18"></path>
+                <path d="M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9z"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>Alcance global</h3>
+              <p>Regiões e pontos de presença para entregar conteúdo perto do usuário.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <span class="icon icon-sm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>Segurança por padrão</h3>
+              <p>Criptografia, controle de acesso e conformidade integrados aos serviços.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section" id="sobre">
+      <div class="wrap about">
+        <div>
+          <p class="eyebrow">Sobre este site</p>
+          <h2>Uma vitrine estática, feita para o S3</h2>
+          <p class="section-sub">
+            Este site é uma peça de estudo criada para o exercício de hospedagem de front-end
+            estático no Amazon S3. Não existe backend: apenas HTML, CSS e JavaScript servidos
+            diretamente de um bucket configurado como site estático.
+          </p>
+          <p class="section-sub">
+            A página <code>error.html</code> está pronta para ser usada como <em>error document</em> do bucket,
+            respondendo a erros <strong>404</strong> (não encontrado) e <strong>403</strong> (acesso negado).
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="error.html">Ver página de erro</a>
+            <a class="btn btn-ghost" href="#servicos">Voltar aos serviços</a>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="Arquivos do projeto">
+          <h3>Arquivos do projeto</h3>
+          <ul class="file-list">
+            <li><code>index.html</code><span>Página principal (index document)</span></li>
+            <li><code>error.html</code><span>Página de erro (error document)</span></li>
+            <li><code>style.css</code><span>Estilos e temas claro/escuro</span></li>
+            <li><code>script.js</code><span>Busca, filtros e interações</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">aws</span>
+            <span class="brand-text">Serviços <strong>AWS</strong></span>
+          </a>
+          <p>Demonstração educacional de front-end estático para hospedagem no Amazon S3.</p>
+        </div>
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <a href="#servicos">Serviços</a>
+          <a href="#vantagens">Vantagens</a>
+          <a href="#sobre">Sobre</a>
+          <a href="error.html">Página de erro</a>
+          <a href="#topo">Voltar ao topo</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> · Projeto de estudo</span>
+        <span>AWS e os nomes dos serviços são marcas da Amazon Web Services, Inc. Este site não possui vínculo oficial.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
